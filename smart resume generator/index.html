@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f0">
+    <title>Smart Resume | Resume Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="Smart Resume home">
+            <span class="brand-mark" aria-hidden="true">s.</span>
+            <span>smart <b>resume</b></span>
+        </a>
+        <div class="topbar-actions">
+            <span class="save-status" id="save-status" aria-live="polite">Saved on this device</span>
+            <button class="button button-dark" id="print-button" type="button"><span aria-hidden="true">↓</span> Export
+                PDF</button>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="workspace" aria-label="Resume editor">
+            <div class="editor-column">
+                <div class="editor-heading">
+                    <p class="eyebrow"><span></span> RESUME STUDIO</p>
+                    <h1>Your next chapter,<br><em>well told.</em></h1>
+                    <p class="heading-note">A clear story makes a strong first impression.</p>
+                </div>
+
+                <form id="resume-form" autocomplete="on">
+                    <section class="form-section">
+                        <div class="section-heading"><span class="section-number">01</span>
+                            <h2>About you</h2>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field field-wide">Full name<input name="name" placeholder="e.g. Jordan Lee"
+                                    autocomplete="name"></label>
+                            <label class="field field-wide">Professional title<input name="role"
+                                    placeholder="e.g. Product designer"></label>
+                            <label class="field">Email<input name="email" type="email" placeholder="jordan@email.com"
+                                    autocomplete="email"></label>
+                            <label class="field">Phone<input name="phone" type="tel" placeholder="+1 555 010 2040"
+                                    autocomplete="tel"></label>
+                            <label class="field">Location<input name="location" placeholder="Brooklyn, NY"></label>
+                            <label class="field">LinkedIn or portfolio<input name="link"
+                                    placeholder="linkedin.com/in/jordanlee"></label>
+                            <label class="field">GitHub profile<input name="github" placeholder="github.com/jordanlee"
+                                    autocomplete="url"></label>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="section-heading"><span class="section-number">02</span>
+                            <h2>Profile</h2>
+                        </div>
+                        <label class="field">A short introduction
+                            <textarea name="summary" rows="4"
+                                placeholder="A few lines about your strengths, experience, and what you bring."></textarea>
+                        </label>
+                        <button class="text-action" type="button" id="summary-button"><span aria-hidden="true">✳</span>
+                            Draft a profile from your details</button>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="section-heading section-heading-action"><span class="section-number">03</span>
+                            <h2>Education</h2><button class="add-button" type="button" data-add="education"
+                                aria-label="Add education">+</button>
+                        </div>
+                        
+                        <div class="entry-list" id="education-list"></div>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="section-heading section-heading-action"><span class="section-number">04</span>
+                            <h2>Projects</h2><button class="add-button" type="button" data-add="projects"
+                                aria-label="Add project">+</button>
+                        </div>
+                        <div class="entry-list" id="projects-list"></div>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="section-heading"><span class="section-number">05</span>
+                            <h2>Skills</h2>
+                        </div>
+                        <label class="field">A few things you do well<textarea name="skills" rows="3"
+                                placeholder="Research, Figma, prototyping, facilitation"></textarea></label>
+                        <p class="field-hint">Separate each skill with a comma.</p>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="section-heading section-heading-action"><span class="section-number">06</span>
+                            <h2>Certificates</h2><button class="add-button" type="button" data-add="certificates"
+                                aria-label="Add certificate">+</button>
+                        </div>
+                        <div class="entry-list" id="certificates-list"></div>
+                    </section>
+
+                    <section class="form-section">
+                        <div class="section-heading section-heading-action"><span class="section-number">07</span>
+                            <h2>Achievements</h2><button class="add-button" type="button" data-add="achievements"
+                                aria-label="Add achievement">+</button>
+                        </div>
+                        <div class="entry-list" id="achievements-list"></div>
+                    </section>
+
+                    <section class="form-section form-section-last">
+                        <div class="section-heading section-heading-action"><span class="section-number">08</span>
+                            <h2>Experience</h2><button class="add-button" type="button" data-add="experience"
+                                aria-label="Add experience">+</button>
+                        </div>
+                        <div class="entry-list" id="experience-list"></div>
+                    </section>
+                </form>
+            </div>
+
+            <aside class="preview-column" aria-label="Resume preview">
+                <div class="preview-toolbar">
+                    <div><span class="preview-dot"></span><span>LIVE PREVIEW</span></div>
+                </div>
+
+                <article class="resume-page" id="resume-preview" aria-label="Resume document">
+                    <header class="resume-header">
+                        <div class="resume-heading">
+                            <div class="resume-identity">
+                                <h2 id="preview-name">Your Name</h2>
+                                <p class="resume-kicker" id="preview-role">YOUR PROFESSIONAL TITLE</p>
+                            </div>
+                            <div class="contact-line" id="preview-contact"></div>
+                        </div>
+                    </header>
+                    <section class="resume-section" id="preview-summary-section">
+                        <p class="resume-summary" id="preview-summary">Your profile will appear here. Add a few details
+                            to bring your story into focus.</p>
+                    </section>
+                    <section class="resume-section" id="preview-education-section">
+                        <h3>Education</h3>
+                        <div id="preview-education"></div>
+                    </section>
+                    <section class="resume-section" id="preview-projects-section">
+                        <h3>Projects</h3>
+                        <div id="preview-projects"></div>
+                    </section>
+                    <section class="resume-section" id="preview-skills-section">
+                        <h3>Core skills</h3>
+                        <div class="skill-list" id="preview-skills"></div>
+                    </section>
+                    <section class="resume-section" id="preview-certificates-section">
+                        <h3>Certificates</h3>
+                        <div id="preview-certificates"></div>
+                    </section>
+                    <section class="resume-section" id="preview-achievements-section">
+                        <h3>Achievements</h3>
+                        <div id="preview-achievements"></div>
+                    </section>
+                    <section class="resume-section" id="preview-experience-section">
+                        <h3>Experience</h3>
+                        <div id="preview-experience"></div>
+                    </section>
+                    <footer class="resume-footer"><span>SMART RESUME</span><span id="preview-footer-name">RESUME</span>
+                    </footer>
+                </article>
+                <p class="preview-footnote">Your details stay in this browser.</p>
+            </aside>
+        </section>
+    </main>
+
+    <template id="experience-template">
+        <fieldset class="entry-card" data-entry="experience">
+            <legend class="visually-hidden">Experience entry</legend>
+            <button class="remove-entry" type="button" aria-label="Remove experience">×</button>
+            <div class="field-grid">
+                <label class="field field-wide">Job title<input data-field="title"
+                        placeholder="Product designer"></label>
+                <label class="field field-wide">Company<input data-field="company" placeholder="Company name"></label>
+                <label class="field">Dates<input data-field="dates" placeholder="2022 – Present"></label>
+                <label class="field">Location<input data-field="location" placeholder="New York, NY"></label>
+                <label class="field field-wide">Impact and accomplishments<textarea data-field="details" rows="3"
+                        placeholder="One achievement per line"></textarea></label>
+            </div>
+            <button class="text-action bullet-action" type="button"><span aria-hidden="true">✳</span> Suggest
+                achievement bullets</button>
+        </fieldset>
+    </template>
+
+    <template id="education-template">
+        <fieldset class="entry-card" data-entry="education">
+            <legend class="visually-hidden">Education entry</legend>
+            <button class="remove-entry" type="button" aria-label="Remove education">×</button>
+            <div class="field-grid">
+                <label class="field field-wide">Degree or program<input data-field="degree"
+                        placeholder="B.A. Communication Design"></label>
+                <label class="field field-wide">School<input data-field="school" placeholder="University name"></label>
+                <label class="field">Dates<input data-field="dates" placeholder="2018 – 2022"></label>
+                <label class="field">Location<input data-field="location" placeholder="Boston, MA"></label>
+                <label class="field">Score type<select data-field="gradeType">
+                        <option value="percentage">Percentage</option>
+                        <option value="cgpa">CGPA</option>
+                    </select></label>
+                <label class="field">Score<input data-field="percentage" type="number" min="0" max="100" step="0.01"
+                        placeholder="e.g. 85"></label>
+            </div>
+        </fieldset>
+    </template>
+
+    <template id="projects-template">
+        <fieldset class="entry-card" data-entry="projects">
+            <legend class="visually-hidden">Project entry</legend>
+            <button class="remove-entry" type="button" aria-label="Remove project">×</button>
+            <div class="field-grid">
+                <label class="field field-wide">Project name<input data-field="name"
+                        placeholder="Customer research dashboard"></label>
+                <label class="field">Your role<input data-field="role" placeholder="Product designer"></label>
+                <label class="field">Dates<input data-field="dates" placeholder="2023"></label>
+                <label class="field field-wide">Link<input data-field="link" placeholder="project.example.com"></label>
+                <label class="field field-wide">What you built or achieved<textarea data-field="details" rows="3"
+                        placeholder="One outcome per line"></textarea></label>
+            </div>
+        </fieldset>
+    </template>
+
+    <template id="achievements-template">
+        <fieldset class="entry-card" data-entry="achievements">
+            <legend class="visually-hidden">Achievement entry</legend>
+            <button class="remove-entry" type="button" aria-label="Remove achievement">×</button>
+            <div class="field-grid">
+                <label class="field field-wide">Achievement<input data-field="title"
+                        placeholder="Innovation award"></label>
+                <label class="field field-wide">Date or organization<input data-field="context"
+                        placeholder="2024 · Design Association"></label>
+                <label class="field field-wide">Impact or details<textarea data-field="details" rows="3"
+                        placeholder="What made this achievement meaningful?"></textarea></label>
+            </div>
+        </fieldset>
+    </template>
+
+    <template id="certificates-template">
+        <fieldset class="entry-card" data-entry="certificates">
+            <legend class="visually-hidden">Certificate entry</legend>
+            <button class="remove-entry" type="button" aria-label="Remove certificate">×</button>
+            <div class="field-grid">
+                <label class="field field-wide">Certificate name<input data-field="name"
+                        placeholder="Professional certification"></label>
+                <label class="field field-wide">Issuing organization<input data-field="issuer"
+                        placeholder="Organization name"></label>
+                <label class="field">Date earned<input data-field="date" placeholder="2024"></label>
+                <label class="field">Credential ID<input data-field="credentialId" placeholder="Optional"></label>
+                <label class="field field-wide">Credential link<input data-field="link"
+                        placeholder="credential.example.com"></label>
+            </div>
+        </fieldset>
+    </template>
+</body>
+
+</html>
