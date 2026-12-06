@@ -184,6 +184,127 @@ h1 em {
     padding-bottom: 0;
 }
 
+.template-picker {
+    min-width: 0;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+}
+
+.template-picker legend {
+    margin-bottom: 10px;
+    color: #555850;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.template-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.template-option {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.template-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.template-card {
+    display: block;
+    height: 100%;
+    padding: 8px;
+    border: 1px solid #daddd5;
+    border-radius: 4px;
+    background: rgba(255, 255, 252, .76);
+    transition: border-color .18s, box-shadow .18s;
+}
+
+.template-option input:checked + .template-card {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.template-option input:focus-visible + .template-card {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.template-sample {
+    position: relative;
+    display: block;
+    height: 67px;
+    margin-bottom: 8px;
+    border: 1px solid #e6e7e1;
+    background: #fffefa;
+}
+
+.template-sample::before,
+.template-sample::after {
+    position: absolute;
+    content: "";
+}
+
+.template-sample::before {
+    top: 10px;
+    left: 9px;
+    width: 36%;
+    height: 4px;
+    background: #333630;
+}
+
+.template-sample::after {
+    top: 21px;
+    right: 9px;
+    left: 9px;
+    height: 1px;
+    background: #dedfd8;
+    box-shadow: 0 12px 0 #dedfd8, 0 24px 0 #dedfd8, 0 36px 0 #dedfd8;
+}
+
+.template-sample-modern {
+    border-top: 6px solid #315f6a;
+}
+
+.template-sample-modern::before {
+    background: #315f6a;
+}
+
+.template-sample-compact::before {
+    top: 8px;
+    left: 9px;
+    width: 24%;
+    height: 3px;
+}
+
+.template-sample-compact::after {
+    top: 17px;
+    box-shadow: 0 8px 0 #dedfd8, 0 16px 0 #dedfd8, 0 24px 0 #dedfd8, 0 32px 0 #dedfd8;
+}
+
+.template-option-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.template-option-copy strong {
+    color: var(--ink);
+    font-size: 10px;
+}
+
+.template-option-copy small {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.3;
+}
+
 .section-heading {
     display: flex;
     align-items: baseline;
@@ -250,6 +371,12 @@ h1 em {
     grid-column: 1 / -1;
 }
 
+.required-star {
+    display: inline;
+    color: var(--accent);
+    font-size: 12px;
+}
+
 .field input,
 .field select,
 .field textarea {
@@ -287,6 +414,22 @@ h1 em {
 .field textarea:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field input[aria-invalid="true"] {
+    border-color: #b33a29;
+    box-shadow: 0 0 0 3px #f8ddd7;
+}
+
+.field-error {
+    min-height: 0;
+    color: #b33a29;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.field-error:empty {
+    display: none;
 }
 
 .text-action {
@@ -403,6 +546,56 @@ h1 em {
     box-shadow: 0 14px 45px rgba(36, 40, 31, .09);
 }
 
+.resume-page.template-modern {
+    border-top: 9px solid #315f6a;
+}
+
+.template-modern .resume-header {
+    border-bottom: 2px solid #315f6a;
+}
+
+.template-modern .resume-header h2 {
+    color: #244b55;
+    font-family: var(--body);
+    font-weight: 700;
+}
+
+.template-modern .resume-kicker,
+.template-modern .resume-section h3 {
+    color: #315f6a;
+}
+
+.template-modern .resume-section h3 {
+    padding-left: 8px;
+    border-left: 3px solid #78a99d;
+}
+
+.resume-page.template-compact {
+    padding-top: 45px;
+    padding-bottom: 40px;
+}
+
+.template-compact .resume-header {
+    padding-bottom: 14px;
+}
+
+.template-compact .resume-header h2 {
+    font-size: 24px;
+}
+
+.template-compact .resume-section {
+    margin-top: 7px;
+}
+
+.template-compact .resume-entry {
+    margin-bottom: 7px;
+}
+
+.template-compact .resume-entry ul {
+    gap: 2px;
+    margin-top: 5px;
+}
+
 .resume-header {
     padding-bottom: 22px;
     border-bottom: 1px solid #dedfd8;
@@ -452,15 +645,15 @@ h1 em {
 }
 
 .resume-section {
-    margin-top: 23px;
-    padding-bottom: 14px;
+    margin-top: 10px;
+    padding-bottom: 3px;
     border-bottom: 1px solid #dedfd8;
 }
 
 .resume-section h3 {
-    margin: 0 0 12px;
+    margin: 0 0 6px;
     color: #000;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 700;
 
     text-transform: uppercase;
@@ -470,13 +663,13 @@ h1 em {
     max-width: 95%;
     margin: 0;
     color: #000;
-    font-size: 10px;
-    line-height: 1.75;
+    font-size: 11px;
+    line-height: 1.6;
     white-space: pre-line;
 }
 
 .resume-entry {
-    margin: 0 0 15px;
+    margin: 0 0 11px;
 }
 
 .resume-entry:last-child {
@@ -492,20 +685,55 @@ h1 em {
 
 .resume-entry h4 {
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
+
 
 .resume-entry time {
     flex-shrink: 0;
     color: #000;
-    font-size: 8px;
+    font-size: 9px;
 }
 
 .resume-entry-subtitle {
     margin: 4px 0 0;
     color: #000;
+    font-size: 10px;
+}
+
+.education-meta,
+.education-institute {
+    margin: 4px 0 0;
+    color: #000;
+    font-size: 10px;
+}
+
+.project-entry h4 {
+    margin-bottom: 4px;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #000;
+    font-size: 10px;
+}
+
+.project-meta time {
+    flex-shrink: 0;
     font-size: 9px;
+}
+
+.project-link,
+.project-description {
+    margin: 4px 0 0;
+    color: #000;
+    font-size: 10px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
 }
 
 .resume-link {
@@ -522,41 +750,31 @@ h1 em {
     margin: 8px 0 0;
     padding-left: 14px;
     color: #000;
-    font-size: 9px;
-    line-height: 1.55;
+    font-size: 10px;
+    line-height: 1.45;
 }
 
 .resume-entry li::marker {
     color: #000;
 }
 
-.skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+#preview-skills.skill-list {
+    display: block;
 }
 
-.skill-chip {
-    padding: 5px 8px;
-    border-radius: 2px;
-    background: #f1f2ec;
+#preview-skills .skill-items {
+    display: block;
+    margin: 0;
+    padding-left: 16px;
     color: #000;
-    font-size: 8px;
+    font-size: 10px;
+    line-height: 1.5;
 }
 
-.resume-footer {
-    position: absolute;
-    right: 62px;
-    bottom: 26px;
-    left: 62px;
-    display: flex;
-    justify-content: space-between;
-    padding-top: 9px;
-    border-top: 1px solid #e6e7e0;
-    color: #000;
-    font-size: 7px;
-    font-weight: 700;
-
+#preview-skills .skill-items li {
+    display: list-item;
+    margin: 0 0 3px;
+    overflow-wrap: anywhere;
 }
 
 .preview-footnote {
@@ -595,10 +813,6 @@ h1 em {
         padding: 48px 38px 50px;
     }
 
-    .resume-footer {
-        right: 38px;
-        left: 38px;
-    }
 }
 
 @media (max-width: 700px) {
@@ -652,10 +866,6 @@ h1 em {
         gap: 10px;
     }
 
-    .resume-footer {
-        right: 30px;
-        left: 30px;
-    }
 }
 
 @media (max-width: 390px) {
@@ -670,11 +880,6 @@ h1 em {
     .resume-page {
         padding-right: 22px;
         padding-left: 22px;
-    }
-
-    .resume-footer {
-        right: 22px;
-        left: 22px;
     }
 
     .resume-header h2 {
@@ -750,8 +955,8 @@ h1 em {
     }
 
     .resume-section {
-        margin-top: 15pt;
-        padding-bottom: 10pt;
+        margin-top: 8pt;
+        padding-bottom: 2pt;
     }
 
     .resume-section h3 {
@@ -760,7 +965,7 @@ h1 em {
     }
 
     .resume-summary {
-        font-size: 9.5pt;
+        font-size: 10pt;
         line-height: 1.4;
     }
 
@@ -771,16 +976,16 @@ h1 em {
     }
 
     .resume-entry h4 {
-        font-size: 10pt;
+        font-size: 10.5pt;
     }
 
     .resume-entry time,
     .resume-entry-subtitle {
-        font-size: 8.5pt;
+        font-size: 9pt;
     }
 
     .resume-entry ul {
-        font-size: 9pt;
+        font-size: 9.5pt;
         line-height: 1.4;
     }
 
@@ -789,15 +994,9 @@ h1 em {
         page-break-inside: avoid;
     }
 
-    .skill-chip {
-        padding: 3pt 6pt;
-        font-size: 8pt;
+    #preview-skills .skill-items {
+        font-size: 9.5pt;
+        line-height: 1.4;
     }
 
-    .resume-footer {
-        position: static;
-        margin-top: 18pt;
-        padding-top: 7pt;
-        font-size: 8pt;
-    }
 }

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3f5f0">
     <title>Smart Resume | Resume Studio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
 </head>
@@ -33,19 +34,50 @@
                 </div>
 
                 <form id="resume-form" autocomplete="on">
+                    <fieldset class="template-picker">
+                        <legend>Choose a template</legend>
+                        <div class="template-options">
+                            <label class="template-option">
+                                <input type="radio" name="template" value="classic" checked>
+                                <span class="template-card">
+                                    <span class="template-sample template-sample-classic" aria-hidden="true"></span>
+                                    <span class="template-option-copy"><strong>Classic</strong><small>Balanced and traditional</small></span>
+                                </span>
+                            </label>
+                            <label class="template-option">
+                                <input type="radio" name="template" value="modern">
+                                <span class="template-card">
+                                    <span class="template-sample template-sample-modern" aria-hidden="true"></span>
+                                    <span class="template-option-copy"><strong>Modern</strong><small>Bold, clean sections</small></span>
+                                </span>
+                            </label>
+                            <label class="template-option">
+                                <input type="radio" name="template" value="compact">
+                                <span class="template-card">
+                                    <span class="template-sample template-sample-compact" aria-hidden="true"></span>
+                                    <span class="template-option-copy"><strong>Compact</strong><small>Space-saving layout</small></span>
+                                </span>
+                            </label>
+                        </div>
+                    </fieldset>
+
                     <section class="form-section">
                         <div class="section-heading"><span class="section-number">01</span>
-                            <h2>About you</h2>
+                            <h2>About you <span class="required-star" aria-hidden="true">⭐</span></h2>
                         </div>
                         <div class="field-grid">
                             <label class="field field-wide">Full name<input name="name" placeholder="e.g. Jordan Lee"
-                                    autocomplete="name"></label>
+                                    autocomplete="name" required aria-describedby="name-error"><span class="field-error"
+                                    id="name-error" role="alert"></span></label>
                             <label class="field field-wide">Professional title<input name="role"
-                                    placeholder="e.g. Product designer"></label>
+                                    placeholder="e.g. Product designer" required aria-describedby="role-error"><span
+                                    class="field-error" id="role-error" role="alert"></span></label>
                             <label class="field">Email<input name="email" type="email" placeholder="jordan@email.com"
-                                    autocomplete="email"></label>
+                                    autocomplete="email" required aria-describedby="email-error"><span class="field-error"
+                                    id="email-error" role="alert"></span></label>
                             <label class="field">Phone<input name="phone" type="tel" placeholder="+1 555 010 2040"
-                                    autocomplete="tel"></label>
+                                    autocomplete="tel" pattern="[0-9+().\s-]{7,}" required aria-describedby="phone-error"><span class="field-error"
+                                    id="phone-error" role="alert"></span></label>
                             <label class="field">Location<input name="location" placeholder="Brooklyn, NY"></label>
                             <label class="field">LinkedIn or portfolio<input name="link"
                                     placeholder="linkedin.com/in/jordanlee"></label>
@@ -56,11 +88,12 @@
 
                     <section class="form-section">
                         <div class="section-heading"><span class="section-number">02</span>
-                            <h2>Profile</h2>
+                            <h2>Profile <span class="required-star" aria-hidden="true">⭐</span></h2>
                         </div>
                         <label class="field">A short introduction
-                            <textarea name="summary" rows="4"
+                            <textarea name="summary" rows="4" required aria-describedby="summary-error"
                                 placeholder="A few lines about your strengths, experience, and what you bring."></textarea>
+                            <span class="field-error" id="summary-error" role="alert"></span>
                         </label>
                         <button class="text-action" type="button" id="summary-button"><span aria-hidden="true">✳</span>
                             Draft a profile from your details</button>
@@ -77,18 +110,21 @@
 
                     <section class="form-section">
                         <div class="section-heading section-heading-action"><span class="section-number">04</span>
-                            <h2>Projects</h2><button class="add-button" type="button" data-add="projects"
+                            <h2>Projects <span class="required-star" aria-hidden="true">⭐</span></h2><button class="add-button" type="button" data-add="projects"
                                 aria-label="Add project">+</button>
                         </div>
                         <div class="entry-list" id="projects-list"></div>
+                        <span class="field-error" id="project-error" role="alert"></span>
                     </section>
 
                     <section class="form-section">
                         <div class="section-heading"><span class="section-number">05</span>
-                            <h2>Skills</h2>
+                            <h2>Skills <span class="required-star" aria-hidden="true">⭐</span></h2>
                         </div>
                         <label class="field">A few things you do well<textarea name="skills" rows="3"
-                                placeholder="Research, Figma, prototyping, facilitation"></textarea></label>
+                                placeholder="Research, Figma, prototyping, facilitation" required
+                                aria-describedby="skills-error"></textarea><span class="field-error"
+                                id="skills-error" role="alert"></span></label>
                         <p class="field-hint">Separate each skill with a comma.</p>
                     </section>
 
@@ -161,8 +197,6 @@
                         <h3>Experience</h3>
                         <div id="preview-experience"></div>
                     </section>
-                    <footer class="resume-footer"><span>SMART RESUME</span><span id="preview-footer-name">RESUME</span>
-                    </footer>
                 </article>
                 <p class="preview-footnote">Your details stay in this browser.</p>
             </aside>
@@ -213,7 +247,7 @@
             <button class="remove-entry" type="button" aria-label="Remove project">×</button>
             <div class="field-grid">
                 <label class="field field-wide">Project name<input data-field="name"
-                        placeholder="Customer research dashboard"></label>
+                        placeholder="Customer research dashboard" required></label>
                 <label class="field">Your role<input data-field="role" placeholder="Product designer"></label>
                 <label class="field">Dates<input data-field="dates" placeholder="2023"></label>
                 <label class="field field-wide">Link<input data-field="link" placeholder="project.example.com"></label>
