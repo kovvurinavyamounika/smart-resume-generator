@@ -466,6 +466,37 @@ h1 em {
     gap: 12px;
 }
 
+.skill-entry-list {
+    gap: 10px;
+}
+
+.skill-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.skill-row .field {
+    flex: 1;
+}
+
+.remove-skill {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border: 1px solid #daddd5;
+    border-radius: 3px;
+    background: rgba(255, 255, 252, .76);
+    color: #888b82;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.remove-skill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 .entry-card {
     position: relative;
     min-width: 0;
@@ -539,7 +570,7 @@ h1 em {
     width: min(100%, 650px);
     min-height: 840px;
     margin: 0 auto;
-    padding: 64px 62px 55px;
+    padding: 36px 38px 32px;
     overflow: hidden;
     color: #000;
     background: var(--paper);
@@ -571,8 +602,8 @@ h1 em {
 }
 
 .resume-page.template-compact {
-    padding-top: 45px;
-    padding-bottom: 40px;
+    padding-top: 32px;
+    padding-bottom: 28px;
 }
 
 .template-compact .resume-header {
@@ -580,7 +611,7 @@ h1 em {
 }
 
 .template-compact .resume-header h2 {
-    font-size: 24px;
+    font-size: 20px;
 }
 
 .template-compact .resume-section {
@@ -597,13 +628,13 @@ h1 em {
 }
 
 .resume-header {
-    padding-bottom: 22px;
+    padding-bottom: 14px;
     border-bottom: 1px solid #dedfd8;
 }
 
 .resume-heading {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(130px, 42%);
+    grid-template-columns: minmax(0, 52%) minmax(180px, 48%);
     gap: 18px;
     align-items: start;
 }
@@ -611,16 +642,24 @@ h1 em {
 .resume-kicker {
     margin: 7px 0 0;
     color: #000;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 700;
 
     text-transform: uppercase;
 }
 
+.resume-location {
+    margin: 4px 0 0;
+    color: #000;
+    font-size: 8px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
 .resume-header h2 {
     margin: 0;
     font-family: var(--display);
-    font-size: 28px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1.08;
     overflow-wrap: anywhere;
@@ -628,25 +667,29 @@ h1 em {
 
 .contact-line {
     display: flex;
-    min-width: 0;
-    max-width: 100%;
+    min-width: 180px;
+    max-width: none;
     flex-direction: column;
     align-items: flex-end;
     gap: 5px;
     margin-top: 2px;
     color: #000;
-    font-size: 9px;
+    font-size: 8px;
     text-align: right;
 }
 
 .contact-line span {
-    max-width: 100%;
-    overflow-wrap: anywhere;
+    max-width: none;
+    white-space: nowrap;
+}
+
+.resume-link {
+    white-space: nowrap;
 }
 
 .resume-section {
-    margin-top: 10px;
-    padding-bottom: 3px;
+    margin-top: 6px;
+    padding-bottom: 2px;
     border-bottom: 1px solid #dedfd8;
 }
 
@@ -663,13 +706,13 @@ h1 em {
     max-width: 95%;
     margin: 0;
     color: #000;
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.6;
     white-space: pre-line;
 }
 
 .resume-entry {
-    margin: 0 0 11px;
+    margin: 0 0 7px;
 }
 
 .resume-entry:last-child {
@@ -685,7 +728,7 @@ h1 em {
 
 .resume-entry h4 {
     margin: 0;
-    font-size: 12px;
+    font-size: 9px;
     font-weight: 700;
 }
 
@@ -693,20 +736,26 @@ h1 em {
 .resume-entry time {
     flex-shrink: 0;
     color: #000;
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .resume-entry-subtitle {
     margin: 4px 0 0;
     color: #000;
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .education-meta,
 .education-institute {
-    margin: 4px 0 0;
+    margin: 1px 0 0;
     color: #000;
-    font-size: 10px;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+.education-entry,
+.template-compact .education-entry {
+    margin-bottom: 2px;
 }
 
 .project-entry h4 {
@@ -715,22 +764,22 @@ h1 em {
 
 .project-meta {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 12px;
     color: #000;
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .project-meta time {
     flex-shrink: 0;
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .project-link,
 .project-description {
     margin: 4px 0 0;
     color: #000;
-    font-size: 10px;
+    font-size: 9px;
     line-height: 1.45;
     overflow-wrap: anywhere;
     white-space: pre-line;
@@ -747,10 +796,10 @@ h1 em {
 .resume-entry ul {
     display: grid;
     gap: 4px;
-    margin: 8px 0 0;
+    margin: 5px 0 0;
     padding-left: 14px;
     color: #000;
-    font-size: 10px;
+    font-size: 9px;
     line-height: 1.45;
 }
 
@@ -765,16 +814,13 @@ h1 em {
 #preview-skills .skill-items {
     display: block;
     margin: 0;
-    padding-left: 16px;
     color: #000;
-    font-size: 10px;
+    font-size: 9px;
     line-height: 1.5;
 }
 
-#preview-skills .skill-items li {
-    display: list-item;
-    margin: 0 0 3px;
-    overflow-wrap: anywhere;
+#preview-skills .skill-items + .skill-items {
+    margin-top: 0;
 }
 
 .preview-footnote {
@@ -810,7 +856,7 @@ h1 em {
 
     .resume-page {
         min-height: 740px;
-        padding: 48px 38px 50px;
+        padding: 36px 32px 30px;
     }
 
 }
@@ -854,11 +900,11 @@ h1 em {
     .resume-page {
         width: 100%;
         min-height: 680px;
-        padding: 42px 30px 50px;
+        padding: 28px 22px 25px;
     }
 
     .resume-header h2 {
-        font-size: 24px;
+        font-size: 20px;
     }
 
     .resume-heading {
@@ -878,12 +924,12 @@ h1 em {
     }
 
     .resume-page {
-        padding-right: 22px;
-        padding-left: 22px;
+        padding-right: 18px;
+        padding-left: 18px;
     }
 
     .resume-header h2 {
-        font-size: 22px;
+        font-size: 19px;
     }
 
     .resume-heading {
@@ -895,7 +941,7 @@ h1 em {
 @media print {
     @page {
         size: letter;
-        margin: .6in .65in;
+        margin: .35in .45in;
     }
 
     body {
@@ -948,9 +994,12 @@ h1 em {
         font-size: 21pt;
     }
 
-    .resume-kicker,
-    .resume-section h3 {
+    .resume-kicker {
         font-size: 9pt;
+    }
+
+    .resume-section h3 {
+        font-size: 10pt;
     }
 
     .contact-line {
@@ -980,7 +1029,7 @@ h1 em {
     }
 
     .resume-entry h4 {
-        font-size: 10.5pt;
+        font-size: 9pt;
     }
 
     .resume-entry time,

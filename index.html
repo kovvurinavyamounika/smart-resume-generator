@@ -118,14 +118,13 @@
                     </section>
 
                     <section class="form-section">
-                        <div class="section-heading"><span class="section-number">05</span>
-                            <h2>Skills <span class="required-star" aria-hidden="true">⭐</span></h2>
+                        <div class="section-heading section-heading-action"><span class="section-number">05</span>
+                            <h2>Skills <span class="required-star" aria-hidden="true">⭐</span></h2><button class="add-button" type="button" id="add-skill"
+                                aria-label="Add skill">+</button>
                         </div>
-                        <label class="field">A few things you do well<textarea name="skills" rows="3"
-                                placeholder="Research, Figma, prototyping, facilitation" required
-                                aria-describedby="skills-error"></textarea><span class="field-error"
-                                id="skills-error" role="alert"></span></label>
-                        <p class="field-hint">Separate each skill with a comma.</p>
+                        <div class="entry-list skill-entry-list" id="skills-list"></div>
+                        <span class="field-error" id="skills-error" role="alert"></span>
+                        <p class="field-hint">Add a skill for each field.</p>
                     </section>
 
                     <section class="form-section">
@@ -165,6 +164,7 @@
                             <div class="resume-identity">
                                 <h2 id="preview-name">Your Name</h2>
                                 <p class="resume-kicker" id="preview-role">YOUR PROFESSIONAL TITLE</p>
+                                <p class="resume-location" id="preview-location"></p>
                             </div>
                             <div class="contact-line" id="preview-contact"></div>
                         </div>

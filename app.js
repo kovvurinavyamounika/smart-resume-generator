@@ -4,6 +4,7 @@ const educationList = document.querySelector('#education-list');
 const projectsList = document.querySelector('#projects-list');
 const achievementsList = document.querySelector('#achievements-list');
 const certificatesList = document.querySelector('#certificates-list');
+const skillsList = document.querySelector('#skills-list');
 const storageKey = 'form-and-field-resume-v1';
 let saveTimer;
 
@@ -45,6 +46,38 @@ function addEntry(type, values = {}) {
     return entry;
 }
 
+function addSkill(value = '') {
+    const row = document.createElement('div');
+    row.className = 'skill-row';
+
+    const label = document.createElement('label');
+    label.className = 'field';
+    const labelText = document.createElement('span');
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.dataset.skill = '';
+    input.value = value;
+    input.placeholder = 'e.g. Research';
+    input.setAttribute('aria-describedby', 'skills-error');
+    label.append(labelText, input);
+
+    const removeButton = document.createElement('button');
+    removeButton.className = 'remove-skill';
+    removeButton.type = 'button';
+    removeButton.textContent = '×';
+    row.append(label, removeButton);
+    skillsList.append(row);
+    updateSkillLabels();
+    return input;
+}
+
+function updateSkillLabels() {
+    [...skillsList.querySelectorAll('.skill-row')].forEach((row, index) => {
+        row.querySelector('label span').textContent = `Skill ${index + 1}`;
+        row.querySelector('.remove-skill').setAttribute('aria-label', `Remove skill ${index + 1}`);
+    });
+}
+
 function syncEducationScore(entry) {
     const gradeType = entry.querySelector('[data-field="gradeType"]').value;
     const scoreInput = entry.querySelector('[data-field="percentage"]');
@@ -71,6 +104,8 @@ function currentResume() {
     const values = Object.fromEntries(new FormData(form).entries());
     return {
         ...values,
+        skills: [...skillsList.querySelectorAll('[data-skill]')]
+            .map((input) => input.value.trim()).filter(Boolean).join(', '),
         experience: readEntries('experience'),
         education: readEntries('education'),
         projects: readEntries('projects'),
@@ -85,10 +120,14 @@ function renderEntries(items, type) {
     const content = items.map((item) => {
         if (type === 'experience') {
             const title = item.title || item.company;
-            const subtitle = [item.company, item.location].filter(Boolean).join(' · ');
+            const subtitle = [
+                item.company && escapeHtml(item.company),
+                item.dates && `<time>${escapeHtml(item.dates)}</time>`,
+                item.location && escapeHtml(item.location)
+            ].filter(Boolean).join(' · ');
             const bullets = (item.details || '').split('\n').map((line) => line.trim()).filter(Boolean);
             if (!title && !subtitle && bullets.length === 0) return '';
-            return `<div class="resume-entry"><div class="resume-entry-top"><h4>${escapeHtml(title || 'Role')}</h4><time>${escapeHtml(item.dates)}</time></div>${subtitle ? `<p class="resume-entry-subtitle">${escapeHtml(subtitle)}</p>` : ''}${bullets.length ? `<ul>${bullets.map((bullet) => `<li>${escapeHtml(bullet)}</li>`).join('')}</ul>` : ''}</div>`;
+            return `<div class="resume-entry"><div class="resume-entry-top"><h4>${escapeHtml(title || 'Role')}</h4></div>${subtitle ? `<p class="resume-entry-subtitle">${subtitle}</p>` : ''}${bullets.length ? `<ul>${bullets.map((bullet) => `<li>${escapeHtml(bullet)}</li>`).join('')}</ul>` : ''}</div>`;
         }
         if (type === 'projects') {
             const title = item.name;
@@ -108,9 +147,16 @@ function renderEntries(items, type) {
         }
         if (type === 'certificates') {
             const title = item.name || item.issuer;
-            const subtitle = [item.name && item.issuer && item.name !== item.issuer ? escapeHtml(item.issuer) : '', item.credentialId ? `Credential ID: ${escapeHtml(item.credentialId)}` : '', item.link ? renderLink(item.link) : ''].filter(Boolean).join(' · ');
+            const credential = item.credentialId
+                ? `Credential ID: ${escapeHtml(item.credentialId)}${item.date ? ` · <time>${escapeHtml(item.date)}</time>` : ''}`
+                : item.date ? `<time>${escapeHtml(item.date)}</time>` : '';
+            const subtitle = [
+                item.name && item.issuer && item.name !== item.issuer ? escapeHtml(item.issuer) : '',
+                credential,
+                item.link ? renderLink(item.link) : ''
+            ].filter(Boolean).join(' · ');
             if (!title && !subtitle && !item.date) return '';
-            return `<div class="resume-entry"><div class="resume-entry-top"><h4>${escapeHtml(title || 'Certificate')}</h4><time>${escapeHtml(item.date)}</time></div>${subtitle ? `<p class="resume-entry-subtitle">${subtitle}</p>` : ''}</div>`;
+            return `<div class="resume-entry"><div class="resume-entry-top"><h4>${escapeHtml(title || 'Certificate')}</h4></div>${subtitle ? `<p class="resume-entry-subtitle">${subtitle}</p>` : ''}</div>`;
         }
         const title = item.degree || item.school;
         const score = item.percentage
@@ -119,7 +165,7 @@ function renderEntries(items, type) {
         const meta = [score, item.dates].filter(Boolean).join(' · ');
         const institute = [item.school && item.school !== title ? item.school : '', item.location].filter(Boolean).join(' · ');
         if (!title && !meta && !institute) return '';
-        return `<div class="resume-entry education-entry"><h4>${escapeHtml(title || 'Program')}</h4>${meta ? `<p class="education-meta">${escapeHtml(meta)}</p>` : ''}${institute ? `<p class="education-institute">${escapeHtml(institute)}</p>` : ''}</div>`;
+        return `<div class="resume-entry education-entry"><h4>${escapeHtml(title || 'Program')}</h4>${institute ? `<p class="education-institute">${escapeHtml(institute)}</p>` : ''}${meta ? `<p class="education-meta">${escapeHtml(meta)}</p>` : ''}</div>`;
     }).filter(Boolean).join('');
     container.innerHTML = content;
     section.hidden = !content;
@@ -132,6 +178,10 @@ function render() {
     preview.classList.add(`template-${resume.template || 'classic'}`);
     document.querySelector('#preview-name').textContent = resume.name.trim() || 'Your Name';
     document.querySelector('#preview-role').textContent = resume.role.trim() || 'Your Professional Title';
+    const location = resume.location.trim();
+    const previewLocation = document.querySelector('#preview-location');
+    previewLocation.textContent = location;
+    previewLocation.hidden = !location;
     const summary = resume.summary.trim();
     document.querySelector('#preview-summary').textContent = summary;
     document.querySelector('#preview-summary-section').hidden = !summary;
@@ -140,16 +190,16 @@ function render() {
     if (resume.email.trim()) contactMarkup.push(`<span>Email: ${escapeHtml(resume.email.trim())}</span>`);
     if (resume.link.trim()) contactMarkup.push(`<span>${renderLink(resume.link)}</span>`);
     if (resume.github.trim()) contactMarkup.push(`<span>GitHub: ${renderLink(resume.github)}</span>`);
-    if (resume.location.trim()) contactMarkup.push(`<span>${escapeHtml(resume.location.trim())}</span>`);
     document.querySelector('#preview-contact').innerHTML = contactMarkup.join('');
     renderEntries(resume.experience, 'experience');
     renderEntries(resume.education, 'education');
     renderEntries(resume.projects, 'projects');
     renderEntries(resume.achievements, 'achievements');
     renderEntries(resume.certificates, 'certificates');
-    const skills = String(resume.skills || '').split(/[,\n]+/).map((skill) => skill.trim()).filter(Boolean);
+    const skills = [...skillsList.querySelectorAll('[data-skill]')]
+        .map((input) => input.value.trim()).filter(Boolean);
     document.querySelector('#preview-skills').innerHTML = skills.length
-        ? `<ul class="skill-items">${skills.map((skill) => `<li>${escapeHtml(skill)}</li>`).join('')}</ul>`
+        ? skills.map((skill) => `<p class="skill-items">${escapeHtml(skill)}</p>`).join('')
         : '';
     document.querySelector('#preview-skills-section').hidden = skills.length === 0;
 }
@@ -187,6 +237,9 @@ function restore() {
                 field.value = value;
             }
         }
+        skillsList.replaceChildren();
+        const skills = String(saved.skills || '').split(/[,\n]+/).map((skill) => skill.trim()).filter(Boolean);
+        if (skills.length) skills.forEach((skill) => addSkill(skill));
         experienceList.replaceChildren();
         educationList.replaceChildren();
         projectsList.replaceChildren();
@@ -250,8 +303,7 @@ function validateImportantDetails() {
         { input: form.elements.namedItem('role'), message: 'Please enter your professional title.' },
         { input: form.elements.namedItem('email'), message: 'Please enter a valid email address.' },
         { input: form.elements.namedItem('phone'), message: 'Please enter your phone number.' },
-        { input: form.elements.namedItem('summary'), message: 'Please add a short introduction to your profile.' },
-        { input: form.elements.namedItem('skills'), message: 'Please enter at least one skill.' }
+        { input: form.elements.namedItem('summary'), message: 'Please add a short introduction to your profile.' }
     ];
     let firstInvalid = null;
 
@@ -262,6 +314,12 @@ function validateImportantDetails() {
         error.textContent = valid ? '' : message;
         if (!valid && !firstInvalid) firstInvalid = input;
     }
+
+    const skillInputs = [...skillsList.querySelectorAll('[data-skill]')];
+    const hasSkills = skillInputs.some((input) => input.value.trim());
+    document.querySelector('#skills-error').textContent = hasSkills ? '' : 'Please enter at least one skill.';
+    for (const input of skillInputs) input.setAttribute('aria-invalid', String(!hasSkills));
+    if (!hasSkills && !firstInvalid) firstInvalid = skillInputs[0];
 
     const projectInputs = [...document.querySelectorAll('[data-entry="projects"] [data-field="name"]')];
     const firstProject = projectInputs.find((input) => input.value.trim());
@@ -280,15 +338,14 @@ function validateImportantDetails() {
     return true;
 }
 
-for (const name of ['name', 'role', 'email', 'phone', 'summary', 'skills']) {
+for (const name of ['name', 'role', 'email', 'phone', 'summary']) {
     const input = form.elements.namedItem(name);
     const messages = {
         name: 'Please enter your full name.',
         role: 'Please enter your professional title.',
         email: 'Please enter a valid email address.',
         phone: 'Please enter your phone number.',
-        summary: 'Please add a short introduction to your profile.',
-        skills: 'Please enter at least one skill.'
+        summary: 'Please add a short introduction to your profile.'
     };
 
     const validateField = () => {
@@ -303,6 +360,24 @@ for (const name of ['name', 'role', 'email', 'phone', 'summary', 'skills']) {
         if (input.getAttribute('aria-invalid') === 'true') validateField();
     });
 }
+
+document.addEventListener('focusout', (event) => {
+    if (!event.target.matches('[data-skill]')) return;
+    const skillInputs = [...skillsList.querySelectorAll('[data-skill]')];
+    const hasSkills = skillInputs.some((input) => input.value.trim());
+    const error = document.querySelector('#skills-error');
+    error.textContent = hasSkills ? '' : 'Please enter at least one skill.';
+    for (const input of skillInputs) input.setAttribute('aria-invalid', String(!hasSkills));
+});
+
+form.addEventListener('input', (event) => {
+    if (!event.target.matches('[data-skill]') || !document.querySelector('#skills-error').textContent) return;
+    const hasSkills = [...skillsList.querySelectorAll('[data-skill]')].some((input) => input.value.trim());
+    if (hasSkills) {
+        document.querySelector('#skills-error').textContent = '';
+        for (const input of skillsList.querySelectorAll('[data-skill]')) input.setAttribute('aria-invalid', 'false');
+    }
+});
 
 form.addEventListener('input', (event) => {
     if (!event.target.matches('[data-entry="projects"] [data-field="name"]')) return;
@@ -321,6 +396,15 @@ printButton.addEventListener('click', () => {
 });
 
 document.addEventListener('click', (event) => {
+    const removeSkill = event.target.closest('.remove-skill');
+    if (removeSkill) {
+        removeSkill.closest('.skill-row').remove();
+        if (!skillsList.children.length) addSkill();
+        updateSkillLabels();
+        render();
+        scheduleSave();
+        return;
+    }
     const addButton = event.target.closest('[data-add]');
     if (addButton) {
         const entry = addEntry(addButton.dataset.add);
@@ -343,7 +427,15 @@ document.addEventListener('click', (event) => {
     if (bulletButton) draftBullets(bulletButton.closest('[data-entry="experience"]'));
 });
 
+document.querySelector('#add-skill').addEventListener('click', () => {
+    const input = addSkill();
+    render();
+    scheduleSave();
+    input.focus();
+});
+
 const restored = restore();
+if (!skillsList.children.length) addSkill();
 if (!document.querySelector('[data-entry="experience"]')) addEntry('experience');
 if (!document.querySelector('[data-entry="education"]')) addEntry('education');
 if (!document.querySelector('[data-entry="projects"]')) addEntry('projects');
